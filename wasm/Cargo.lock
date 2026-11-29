@@ -600,6 +600,15 @@ dependencies = [
 
 [[package]]
 name = "hashbrown"
+version = "0.16.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+dependencies = [
+ "foldhash 0.2.0",
+]
+
+[[package]]
+name = "hashbrown"
 version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4f467dd6dccf739c208452f8014c75c18bb8301b050ad1cfb27153803edb0f51"
@@ -1718,8 +1727,8 @@ dependencies = [
 
 [[package]]
 name = "vauchi-app"
-version = "0.111.0"
-source = "git+https://gitlab.com/vauchi/core.git?tag=v0.111.0#e759c90626196778bddf492cb95909f0647592cb"
+version = "0.112.0"
+source = "git+https://gitlab.com/vauchi/core.git?tag=v0.112.0#d00f35e418567fa02ecce46739024602bcab80b8"
 dependencies = [
  "base64",
  "hex",
@@ -1735,8 +1744,8 @@ dependencies = [
 
 [[package]]
 name = "vauchi-contract"
-version = "0.102.0"
-source = "git+https://gitlab.com/vauchi/contract.git?tag=v0.102.0#dd4bb9199067ad9a971be47a1551ea18172cca63"
+version = "0.103.0"
+source = "git+https://gitlab.com/vauchi/contract.git?tag=v0.103.0#a59b922fe636acda6795fa97f3b777fcbbfd20a6"
 dependencies = [
  "serde",
  "serde_json",
@@ -1746,8 +1755,8 @@ dependencies = [
 
 [[package]]
 name = "vauchi-core"
-version = "0.111.0"
-source = "git+https://gitlab.com/vauchi/core.git?tag=v0.111.0#e759c90626196778bddf492cb95909f0647592cb"
+version = "0.112.0"
+source = "git+https://gitlab.com/vauchi/core.git?tag=v0.112.0#d00f35e418567fa02ecce46739024602bcab80b8"
 dependencies = [
  "argon2",
  "base64",
@@ -1781,13 +1790,14 @@ dependencies = [
  "vauchi-protocol",
  "winapi-util",
  "x25519-dalek",
+ "zenwebp",
  "zeroize",
 ]
 
 [[package]]
 name = "vauchi-protocol"
-version = "0.111.0"
-source = "git+https://gitlab.com/vauchi/core.git?tag=v0.111.0#e759c90626196778bddf492cb95909f0647592cb"
+version = "0.112.0"
+source = "git+https://gitlab.com/vauchi/core.git?tag=v0.112.0#d00f35e418567fa02ecce46739024602bcab80b8"
 dependencies = [
  "serde",
  "serde_json",
@@ -1913,6 +1923,12 @@ dependencies = [
  "indexmap 2.14.0",
  "semver",
 ]
+
+[[package]]
+name = "whereat"
+version = "0.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ab90f361db038ba3135da12c938c328fb43a012992101879e3d6ebccb4d7eba8"
 
 [[package]]
 name = "winapi-util"
@@ -2118,6 +2134,18 @@ dependencies = [
  "quote",
  "syn",
  "synstructure",
+]
+
+[[package]]
+name = "zenwebp"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bd4e552d8a229e882e8899e406df54a3c8218e2fa5c5356fb9ccd16b02893ad5"
+dependencies = [
+ "byteorder-lite",
+ "hashbrown 0.16.1",
+ "thiserror",
+ "whereat",
 ]
 
 [[package]]
