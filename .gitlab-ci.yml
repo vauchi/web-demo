@@ -27,8 +27,9 @@ include:
   - template: Security/SAST.gitlab-ci.yml
   - template: Security/Secret-Detection.gitlab-ci.yml
   - project: 'vauchi/scripts'
-    ref: ci-templates-v2026.11.26
+    ref: ci-templates-v2026.11.31
     file:
+      - '/ci-templates/advisory-exceptions.yml'
       - '/ci-templates/design-drift.yml'
       - '/ci-templates/allow-git.yml'
       - '/ci-templates/parser-parity.yml'
@@ -43,7 +44,7 @@ include:
       - '/ci-templates/rust-base.yml'
 
 variables:
-  VAUCHI_SCRIPTS_REF: "ci-templates-v2026.11.26"
+  VAUCHI_SCRIPTS_REF: "ci-templates-v2026.11.31"
   SAST_EXCLUDED_PATHS: "dist/, node_modules/, wasm/pkg/, wasm/target/"
   SECRET_DETECTION_EXCLUDED_PATHS: "dist/, node_modules/, wasm/pkg/, wasm/target/"
   SAST_ANALYZER_IMAGE_TAG: "5"
@@ -83,11 +84,21 @@ security:wasm:audit:
   script:
     - export PATH="${CARGO_HOME}/bin:${PATH}"
     - command -v cargo-audit >/dev/null 2>&1 || cargo binstall cargo-audit --no-confirm
-    - cd wasm
-    # atomic-polyfill is host-only (not in the wasm32 graph) and has no patched
-    # version; cargo-audit cannot filter it by Cargo target. chrono/chrono-tz
-    # are unmaintained, not vulnerable, and arrive through rxing (private#1274).
-    - cargo audit --file Cargo.lock --deny warnings --ignore RUSTSEC-2023-0089 --ignore RUSTSEC-2026-0543 --ignore RUSTSEC-2026-0555
+    # The --ignore flags come from wasm/deny.toml, the only exception list
+    # (ADR-086 amendment 2026-11-29, vauchi/private#1277). The checker and its
+    # digest are the ones security.yml's audit job fetches at this ref.
+    - |
+      export FETCH_SCRIPT_PATH="scripts/check-advisory-exceptions.py"
+      export FETCH_SCRIPT_OUTPUT=".advisory-exceptions/check-advisory-exceptions.py"
+      export FETCH_SCRIPT_SHA256="dd13233a7bd422df2b2917c141113d408146f309de4af4817e45b440eeb5443c"
+      mkdir -p .advisory-exceptions
+    - !reference [.verified-fetch-script, before_script]
+    - |
+      set -euo pipefail
+      cd wasm
+      DENY_IGNORES=$(python3 "../$FETCH_SCRIPT_OUTPUT" audit-flags deny.toml)
+      # shellcheck disable=SC2086 # each flag and advisory ID is one word
+      cargo audit --file Cargo.lock --deny warnings $DENY_IGNORES
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
@@ -120,6 +131,11 @@ security:wasm:deny:
           - ".gitlab-ci.yml"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_PIPELINE_SOURCE == "schedule"
+
+# Every advisory exception in deny.toml and wasm/deny.toml is owned and
+# expires; this job validates both (vauchi/private#1277).
+check:advisory-exceptions:
+  extends: [.advisory-exceptions-job]
 
 security:wasm:vet:
   extends: [.rust-runner-readonly, .timeout-quick]
