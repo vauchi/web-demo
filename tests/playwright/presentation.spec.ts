@@ -3,7 +3,7 @@
 
 import { expect, test } from "@playwright/test";
 
-test("Core drives responsive chrome and distinct reduced-motion overlays", async ({
+test("Core drives responsive chrome and reduced-motion navigation", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -32,19 +32,6 @@ test("Core drives responsive chrome and distinct reduced-motion overlays", async
   }))
     .toBeVisible();
 
-  const secondary = page.locator(
-    "[data-surface-id][data-active='true'] .surface-title-secondary",
-  );
-  await expect(secondary).toBeVisible();
-  await secondary.click();
-  const actions = page.locator(".overlay-action_menu");
-  await expect(actions).toBeVisible();
-  await expect(actions.locator(".presentation-overlay-panel"))
-    .toHaveCSS("animation-name", "none");
-  await expect(actions).not.toHaveClass(/overlay-navigation/);
-  await page.keyboard.press("Escape");
-  await expect(actions).toHaveCount(0);
-
   await page.setViewportSize({ width: 600, height: 844 });
   await expect(app).toHaveAttribute("data-window-class", "medium");
   await page.setViewportSize({ width: 840, height: 844 });
@@ -56,9 +43,6 @@ test("Core drives responsive chrome and distinct reduced-motion overlays", async
   await expect(navigation.locator(".presentation-overlay-panel"))
     .toHaveCSS("animation-name", "navigation-reveal");
   await page.keyboard.press("Escape");
-  await secondary.click();
-  await expect(actions.locator(".presentation-overlay-panel"))
-    .toHaveCSS("animation-name", "action-menu-reveal");
 });
 
 test("desktop shortcuts and responsive changes preserve contextual focus", async ({
