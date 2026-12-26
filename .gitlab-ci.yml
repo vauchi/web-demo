@@ -433,6 +433,10 @@ test:vrt:
 # linux-gtk, linux-qt, macos, ios. PROJECT_ACCESS_TOKEN required.
 test:vrt:record:
   extends: .playwright-base
+  # vci07-ok: #807 S1 environment declaration before release-tier runner rollout
+  environment:
+    name: bot-push
+    action: prepare
   when: manual
   allow_failure: true
   variables:
