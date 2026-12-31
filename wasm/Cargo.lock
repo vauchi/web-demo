@@ -124,6 +124,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
 dependencies = [
  "hybrid-array",
+ "zeroize",
 ]
 
 [[package]]
@@ -327,6 +328,21 @@ dependencies = [
 
 [[package]]
 name = "curve25519-dalek"
+version = "4.1.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "00ec63202285a38b173f6a32e4d8accb41002d00329bffad4e59b9f2741dc8e2"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.2.17",
+ "curve25519-dalek-derive",
+ "fiat-crypto 0.2.9",
+ "rustc_version",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "curve25519-dalek"
 version = "5.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
@@ -335,7 +351,7 @@ dependencies = [
  "cpufeatures 0.3.2",
  "curve25519-dalek-derive",
  "digest 0.11.3",
- "fiat-crypto",
+ "fiat-crypto 0.3.0",
  "rand_core 0.10.1",
  "rustc_version",
  "subtle",
@@ -416,7 +432,7 @@ checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
 dependencies = [
  "block-buffer 0.12.3",
  "crypto-common 0.2.2",
- "ctutils",
+ "zeroize",
 ]
 
 [[package]]
@@ -451,7 +467,7 @@ version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
 dependencies = [
- "curve25519-dalek",
+ "curve25519-dalek 5.1.0",
  "ed25519",
  "rand_core 0.10.1",
  "sha2 0.11.3",
@@ -516,6 +532,12 @@ checksum = "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c"
 dependencies = [
  "simd-adler32",
 ]
+
+[[package]]
+name = "fiat-crypto"
+version = "0.2.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
 
 [[package]]
 name = "fiat-crypto"
@@ -627,7 +649,6 @@ dependencies = [
  "js-sys",
  "libc",
  "r-efi",
- "rand_core 0.10.1",
  "wasip2",
  "wasip3",
  "wasm-bindgen",
@@ -686,16 +707,7 @@ version = "0.12.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7b5f8eb2ad728638ea2c7d47a21db23b7b58a72ed6a38256b8a1849f15fbbdf7"
 dependencies = [
- "hmac 0.12.1",
-]
-
-[[package]]
-name = "hkdf"
-version = "0.13.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4aaa26c720c68b866f2c96ef5c1264b3e6f473fe5d4ce61cd44bbe913e553018"
-dependencies = [
- "hmac 0.13.0",
+ "hmac",
 ]
 
 [[package]]
@@ -708,13 +720,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "hmac"
-version = "0.13.0"
+name = "hmac-sha512"
+version = "1.1.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
-dependencies = [
- "digest 0.11.3",
-]
+checksum = "ec31d929d1a810c65d402e1872cf28affc83857caca8fd1430db6cb2d5c39e97"
 
 [[package]]
 name = "hybrid-array"
@@ -722,7 +731,9 @@ version = "0.4.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3944cf8cf766b40e2a1a333ee5e9b563f854d5fa49d6a8ca2764e97c6eddb214"
 dependencies = [
+ "ctutils",
  "typenum",
+ "zeroize",
 ]
 
 [[package]]
@@ -939,6 +950,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "keccak"
+version = "0.2.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "28996985e93b439ec41d932c04b414f8cdfacc0d6b7e98814eee1fe68f1eceb8"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.2",
+ "hybrid-array",
+]
+
+[[package]]
+name = "kem"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01737161ba802849cfd486b5bd209d38ba4943494c249a8126005170c7621edd"
+dependencies = [
+ "crypto-common 0.2.2",
+ "rand_core 0.10.1",
+]
+
+[[package]]
 name = "lazy_static"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -997,6 +1029,50 @@ checksum = "1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316"
 dependencies = [
  "adler2",
  "simd-adler32",
+]
+
+[[package]]
+name = "ml-dsa"
+version = "0.1.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "38e28827319205698f363692c269e81a627ed8a4817b0e2e94e26a062c39614f"
+dependencies = [
+ "crypto-common 0.2.2",
+ "ctutils",
+ "hybrid-array",
+ "module-lattice",
+ "shake",
+ "signature",
+ "zeroize",
+]
+
+[[package]]
+name = "ml-kem"
+version = "0.3.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9925a4d0a6f32ee14147ecbc92a268e7caf4d763225c7c71241d2bae0ac61d4c"
+dependencies = [
+ "cpufeatures 0.3.2",
+ "hybrid-array",
+ "keccak",
+ "kem",
+ "module-lattice",
+ "rand_core 0.10.1",
+ "sha3",
+ "shake",
+ "zeroize",
+]
+
+[[package]]
+name = "module-lattice"
+version = "0.2.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c396ab437b035a3a853cb605424c527a62400ce0388cdd6391c2167b3e1e54b4"
+dependencies = [
+ "ctutils",
+ "hybrid-array",
+ "num-traits",
+ "zeroize",
 ]
 
 [[package]]
@@ -1108,6 +1184,17 @@ name = "opaque-debug"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
+
+[[package]]
+name = "pake-cpace"
+version = "0.1.0"
+source = "git+https://github.com/1Password/cpace.git?rev=7e2e42c7d359969f4356292c2bd2cf3ff6eeeecc#7e2e42c7d359969f4356292c2bd2cf3ff6eeeecc"
+dependencies = [
+ "curve25519-dalek 4.1.4",
+ "getrandom 0.2.17",
+ "hmac-sha512",
+ "subtle",
+]
 
 [[package]]
 name = "password-hash"
@@ -1539,6 +1626,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "sha3"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc9bad02c26382724b2d2692c6f179285e4b54eeecd7968f52a50059c3c11759"
+dependencies = [
+ "digest 0.11.3",
+ "keccak",
+ "sponge-cursor",
+]
+
+[[package]]
+name = "shake"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
+dependencies = [
+ "digest 0.11.3",
+ "keccak",
+ "sponge-cursor",
+]
+
+[[package]]
 name = "shlex"
 version = "1.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1550,6 +1659,7 @@ version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "28d567dcbaf0049cb8ac2608a76cd95ff9e4412e1899d389ee400918ca7537f5"
 dependencies = [
+ "digest 0.11.3",
  "rand_core 0.10.1",
 ]
 
@@ -1572,15 +1682,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ed6a63f02c8539c91a8685a86f4099661ba3da017932f6ebbea6de3f0fa7c90"
 
 [[package]]
-name = "spake2"
-version = "0.5.0-pre.0"
-source = "git+https://gitlab.com/vauchi/utils/spake2.git?tag=v0.5.0-pre.0%2Bvauchi.1#76d13255d0b5b7cfc9211f165db80e5c6ea2e576"
+name = "sponge-cursor"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
 dependencies = [
- "curve25519-dalek",
- "getrandom 0.4.2",
- "hkdf 0.13.0",
- "rand_core 0.10.1",
- "sha2 0.11.3",
  "zeroize",
 ]
 
@@ -1821,8 +1927,8 @@ dependencies = [
 
 [[package]]
 name = "vauchi-app"
-version = "0.113.0"
-source = "git+https://gitlab.com/vauchi/core.git?tag=v0.113.0#67cf3994ec876ca7de85b549c0dbf380cf2f9b4b"
+version = "0.114.0"
+source = "git+https://gitlab.com/vauchi/core.git?tag=v0.114.0#9f4206807fc11b0a4bb3c4025a1bee732133342a"
 dependencies = [
  "base64",
  "hex",
@@ -1838,8 +1944,8 @@ dependencies = [
 
 [[package]]
 name = "vauchi-contract"
-version = "0.105.0"
-source = "git+https://gitlab.com/vauchi/contract.git?tag=v0.105.0#1b8522a416de42cfe2075499ecd8e001e75572da"
+version = "0.105.1"
+source = "git+https://gitlab.com/vauchi/contract.git?tag=v0.105.1#ecfa85b5853888bfcf6472619a641c836073d584"
 dependencies = [
  "serde",
  "serde_json",
@@ -1849,21 +1955,23 @@ dependencies = [
 
 [[package]]
 name = "vauchi-core"
-version = "0.113.0"
-source = "git+https://gitlab.com/vauchi/core.git?tag=v0.113.0#67cf3994ec876ca7de85b549c0dbf380cf2f9b4b"
+version = "0.114.0"
+source = "git+https://gitlab.com/vauchi/core.git?tag=v0.114.0#9f4206807fc11b0a4bb3c4025a1bee732133342a"
 dependencies = [
  "argon2",
  "base64",
  "chacha20poly1305",
- "crc32fast",
  "ed25519-dalek",
  "flate2",
  "getrandom 0.2.17",
  "getrandom 0.4.2",
  "hex",
- "hkdf 0.12.4",
- "hmac 0.12.1",
+ "hkdf",
+ "hmac",
  "image",
+ "ml-dsa",
+ "ml-kem",
+ "pake-cpace",
  "postcard",
  "qrcode",
  "rand_chacha",
@@ -1875,7 +1983,6 @@ dependencies = [
  "serde_json",
  "serde_with",
  "sha2 0.10.9",
- "spake2",
  "subtle",
  "thiserror",
  "tracing",
@@ -1892,8 +1999,8 @@ dependencies = [
 
 [[package]]
 name = "vauchi-protocol"
-version = "0.113.0"
-source = "git+https://gitlab.com/vauchi/core.git?tag=v0.113.0#67cf3994ec876ca7de85b549c0dbf380cf2f9b4b"
+version = "0.114.0"
+source = "git+https://gitlab.com/vauchi/core.git?tag=v0.114.0#9f4206807fc11b0a4bb3c4025a1bee732133342a"
 dependencies = [
  "serde",
  "serde_json",
@@ -2203,7 +2310,7 @@ version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7e8131a03190127fb2263afc72b322ecadae46b6ff8c6f399ff5d02f5559af6"
 dependencies = [
- "curve25519-dalek",
+ "curve25519-dalek 5.1.0",
  "getrandom 0.4.2",
  "rand_core 0.10.1",
  "zeroize",
