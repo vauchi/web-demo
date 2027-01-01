@@ -28,6 +28,12 @@ url = "https://raw.githubusercontent.com/divviup/libprio-rs/main/supply-chain/au
 [imports.mozilla]
 url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
 
+[policy.pake-cpace]
+audit-as-crates-io = false
+
+[policy.rqrr]
+audit-as-crates-io = true
+
 [[exemptions.aead]]
 version = "0.5.2"
 criteria = "safe-to-deploy"
@@ -236,6 +242,11 @@ criteria = "safe-to-deploy"
 version = "0.13.0"
 criteria = "safe-to-deploy"
 
+[[exemptions.hmac-sha512]]
+version = "1.1.15"
+criteria = "safe-to-deploy"
+notes = "Transitive dependency of Cure53-audited 1Password/cpace (ADR-002 amendment 2026-12-27)."
+
 [[exemptions.hybrid-array]]
 version = "0.4.10"
 criteria = "safe-to-deploy"
@@ -418,6 +429,10 @@ criteria = "safe-to-deploy"
 
 [[exemptions.regex-syntax]]
 version = "0.8.10"
+criteria = "safe-to-deploy"
+
+[[exemptions.rqrr]]
+version = "0.11.0@git:7e9610dde58df0ed058375aa1fe6af41424d7012"
 criteria = "safe-to-deploy"
 
 [[exemptions.rustix]]
