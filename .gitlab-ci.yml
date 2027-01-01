@@ -27,7 +27,7 @@ include:
   - template: Security/SAST.gitlab-ci.yml
   - template: Security/Secret-Detection.gitlab-ci.yml
   - project: 'vauchi/scripts'
-    ref: ci-templates-v2026.11.32
+    ref: 1846e9425cc29d85450cbb962c30912441e02b53
     file:
       - '/ci-templates/advisory-exceptions.yml'
       - '/ci-templates/design-drift.yml'
