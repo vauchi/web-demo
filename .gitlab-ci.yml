@@ -27,7 +27,7 @@ include:
   - template: Security/SAST.gitlab-ci.yml
   - template: Security/Secret-Detection.gitlab-ci.yml
   - project: 'vauchi/scripts'
-    ref: 1846e9425cc29d85450cbb962c30912441e02b53
+    ref: ci-templates-v2027.01.02
     file:
       - '/ci-templates/advisory-exceptions.yml'
       - '/ci-templates/design-drift.yml'
@@ -44,7 +44,7 @@ include:
       - '/ci-templates/rust-base.yml'
 
 variables:
-  VAUCHI_SCRIPTS_REF: "1846e9425cc29d85450cbb962c30912441e02b53"
+  VAUCHI_SCRIPTS_REF: "ci-templates-v2027.01.02"
   SAST_EXCLUDED_PATHS: "dist/, node_modules/, wasm/pkg/, wasm/target/"
   SECRET_DETECTION_EXCLUDED_PATHS: "dist/, node_modules/, wasm/pkg/, wasm/target/"
   SAST_ANALYZER_IMAGE_TAG: "5"
