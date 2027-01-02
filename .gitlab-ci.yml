@@ -433,7 +433,7 @@ test:vrt:
 # linux-gtk, linux-qt, macos, ios. PROJECT_ACCESS_TOKEN required.
 test:vrt:record:
   extends: .playwright-base
-  # vci07-ok: #807 S1 environment declaration before release-tier runner rollout
+  # vci07-ok: manual main-only baseline recorder on a test-tier runner; no release-tier runner exists for this platform, so it stays a documented exception (vauchi/private#807, owner decision 2027-01-02)
   environment:
     name: bot-push
     action: prepare
